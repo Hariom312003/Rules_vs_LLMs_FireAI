@@ -11,6 +11,7 @@ Tests:
    - Tab 3: Data Quality Inspector & full record analysis
 """
 import os
+import subprocess
 import sys
 import time
 from concurrent.futures import ThreadPoolExecutor
@@ -254,9 +255,35 @@ def test_streamlit_app():
     print("[*] Tab 3 Full Record Violations DataFrame populated and verified!")
 
 
+def start_backend_if_needed():
+    """Start the FastAPI backend for the tests unless one is already listening."""
+    try:
+        requests.get(f"{API_BASE}/api/health", timeout=2)
+        return None
+    except requests.ConnectionError:
+        pass
+    proc = subprocess.Popen(
+        [sys.executable, "-m", "uvicorn", "app_api:app", "--host", "127.0.0.1", "--port", "8000"],
+        cwd=ROOT, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+    )
+    for _ in range(60):
+        try:
+            requests.get(f"{API_BASE}/api/health", timeout=2)
+            return proc
+        except requests.ConnectionError:
+            time.sleep(1)
+    proc.terminate()
+    raise RuntimeError("The backend did not start on port 8000")
+
+
 if __name__ == "__main__":
-    test_fastapi_endpoints()
-    test_streamlit_app()
+    backend = start_backend_if_needed()
+    try:
+        test_fastapi_endpoints()
+        test_streamlit_app()
+    finally:
+        if backend:
+            backend.terminate()
     print("\n==========================================")
     print("ALL INTEGRATION AND UI TESTS PASSED 100%!")
     print("==========================================")
