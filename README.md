@@ -1,6 +1,5 @@
 # Rules vs LLMs Take-Home Assignment — Fire AI
 
-[![Open in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://rulesvsllmsfireai-gqprhxfz4xvxyavqdmwryz.streamlit.app/)
 [![FastAPI Backend](https://img.shields.io/badge/FastAPI-Backend_Live-009688?style=flat&logo=fastapi)](https://rules-vs-llms-fireai.onrender.com/docs)
 [![Python 3.11+](https://img.shields.io/badge/Python-3.11%20%7C%203.12-3776AB?style=flat&logo=python)](https://github.com/Hariom312003/Rules_vs_LLMs_FireAI)
 [![Tests Passing](https://img.shields.io/badge/Tests-773%20Passed-brightgreen)](https://github.com/Hariom312003/Rules_vs_LLMs_FireAI)
@@ -10,19 +9,15 @@
 
 ---
 
-## 🌟 Live Interactive Web Demo (Try It in Your Browser!)
+## 🌟 Live API
 
-> ### 🚀 **[Click Here to Launch the Live Web App](https://rulesvsllmsfireai-gqprhxfz4xvxyavqdmwryz.streamlit.app/)**
-> **Zero installation required.** Anyone can test the complete AI Tax Advisor and Data Quality Firewall online right now:
->
-> - 📱 **Public Streamlit Application:** **[https://rulesvsllmsfireai-gqprhxfz4xvxyavqdmwryz.streamlit.app/](https://rulesvsllmsfireai-gqprhxfz4xvxyavqdmwryz.streamlit.app/)**
-> - ⚡ **Production Hosted FastAPI Backend:** **[https://rules-vs-llms-fireai.onrender.com/docs](https://rules-vs-llms-fireai.onrender.com/docs)**
-> - 📦 **GitHub Repository:** **[https://github.com/Hariom312003/Rules_vs_LLMs_FireAI](https://github.com/Hariom312003/Rules_vs_LLMs_FireAI)**
->
-> 💡 **What you can try right now in the web app:**
-> 1. **Ask in Plain Language, Hinglish, or Hindi:** Type *"Meri annual salary 14 lakh hai, Mumbai me rehta hu, rent 30000 per month, 80C 1.5 lakh"*. Google Gemini extracts the structured financial profile, hands off to the deterministic engine, and computes rupee-exact tax savings with a full statutory clause audit trace!
-> 2. **Interactive What-If Tax Calculator:** Test custom salary, HRA, 80C, 80D, and NPS scenarios in 0.1ms with instantaneous feedback across FY 2024-25 and FY 2025-26.
-> 3. **Data Quality Guardrail Tester (Project B):** Test NYC 311 service request records for PII leaks, status contradictions, and all 12 corruption types.
+- ⚡ **FastAPI backend with interactive docs:** **[https://rules-vs-llms-fireai.onrender.com/docs](https://rules-vs-llms-fireai.onrender.com/docs)** (free tier: the first request can take about 50 s)
+- 🖥️ **Web app:** the hosted Streamlit page is currently offline. To run it locally, see step 7 below.
+
+**What you can try:**
+1. **Ask in plain language, Hinglish or Hindi** (`/api/tax/query`): *"Meri annual salary 14 lakh hai, Mumbai me rehta hu, rent 30000 per month, 80C 1.5 lakh"*. Gemini extracts the financial profile and the deterministic engine computes the tax with a clause-by-clause trace.
+2. **Calculate directly** (`/api/tax/calculate`) for FY 2024-25 and FY 2025-26.
+3. **Check NYC 311 records** (`/api/dq/inspect_record`) for PII leaks, status contradictions and the other corruption types.
 
 ---
 
